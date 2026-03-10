@@ -22,6 +22,7 @@ export default function Home() {
     setDateMode,
     setDates,
     findDestinations,
+    searchAgain,
     clearResults,
   } = useTripStore()
 
@@ -132,7 +133,7 @@ export default function Home() {
           {results && !isLoading && (
             <button
               type="button"
-              onClick={clearResults}
+              onClick={searchAgain}
               className="flex items-center gap-1.5 text-sm text-gray-400 hover:text-gray-600 transition-colors"
             >
               <RefreshCw size={14} />

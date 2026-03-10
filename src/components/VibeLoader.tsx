@@ -56,6 +56,13 @@ export default function VibeLoader({ vibes }: VibeLoaderProps) {
 
   return (
     <div className="flex flex-col items-center justify-center py-20 gap-6 animate-slide-in">
+      {/* Indeterminate progress bar */}
+      <div className="w-full max-w-sm h-1 bg-lavender rounded-full overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-orange via-navy to-orange rounded-full"
+          style={{ animation: 'progressSlide 1.8s ease-in-out infinite' }}
+        />
+      </div>
       {/* Big emoji */}
       <div
         className="text-8xl select-none"

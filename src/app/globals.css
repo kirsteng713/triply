@@ -8,6 +8,13 @@
   }
 }
 
+/* Indeterminate progress bar for VibeLoader */
+@keyframes progressSlide {
+  0%   { width: 0%;   margin-left: 0%; }
+  50%  { width: 60%;  margin-left: 20%; }
+  100% { width: 0%;   margin-left: 100%; }
+}
+
 /* Keyframe for VibeLoader bouncing dots — defined here so it's always included */
 @keyframes bounceDot {
   0%, 80%, 100% {

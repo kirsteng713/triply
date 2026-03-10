@@ -15,6 +15,7 @@ interface TripStore {
   setDateMode: (mode: 'specific' | 'rough') => void
   setDates: (patch: Partial<TripRequest>) => void
   findDestinations: () => Promise<void>
+  searchAgain: () => Promise<void>
   clearResults: () => void
 }
 
@@ -54,6 +55,11 @@ export const useTripStore = create<TripStore>((set, get) => ({
     set((s) => ({ tripRequest: { ...s.tripRequest, ...patch } })),
 
   clearResults: () => set({ results: null, error: null }),
+
+  searchAgain: async () => {
+    set({ results: null, error: null })
+    await get().findDestinations()
+  },
 
   findDestinations: async () => {
     const { travelers, tripRequest } = get()
